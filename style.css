@@ -1,0 +1,128 @@
+/* Remove default spacing and make sizing easier to manage */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.game-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 30px 24px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+h1 {
+    color: #252a45;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777b91;
+    margin-bottom: 22px;
+}
+
+.status {
+    min-height: 28px;
+    margin-bottom: 18px;
+    color: #343a60;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    width: 100%;
+    aspect-ratio: 1;
+    margin: 0 auto 24px;
+}
+
+.cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    border: none;
+    border-radius: 12px;
+    background: #f0f2ff;
+    color: #333;
+    font-size: clamp(2.5rem, 12vw, 4rem);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cell:hover:not(:disabled) {
+    background: #e1e5ff;
+    transform: scale(1.03);
+}
+
+.cell:disabled {
+    cursor: not-allowed;
+}
+
+.cell.x {
+    color: #5267d8;
+}
+
+.cell.o {
+    color: #e46b83;
+}
+
+.cell.winner {
+    background: #b8f2d0;
+    color: #176b43;
+}
+
+.restart-button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 999px;
+    background: #5267d8;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.restart-button:hover {
+    background: #3e52bd;
+    transform: translateY(-2px);
+}
+
+button:focus-visible {
+    outline: 3px solid #ffbf47;
+    outline-offset: 3px;
+}
+
+/* Keep the layout comfortable on small screens */
+@media (max-width: 400px) {
+    .game-container {
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    .board {
+        gap: 7px;
+    }
+}
